@@ -1,11 +1,11 @@
 import { useState, useMemo } from 'react'
-import { Filter, X, TrendingUp, Calendar, CreditCard, Building2, BarChart3 } from 'lucide-react'
+import { Filter, X, TrendingUp, Calendar, CreditCard, Building2, BarChart3, LogOut } from 'lucide-react'
 import FilterPanel from './FilterPanel'
 import DataTable from './DataTable'
 import Analytics from './Analytics'
 import CashManagement from './CashManagement'
 
-function Dashboard({ data, headers, onReset }) {
+function Dashboard({ data, headers, onReset, onLogout }) {
   const [filters, setFilters] = useState({
     startDate: '',
     endDate: '',
@@ -194,6 +194,13 @@ function Dashboard({ data, headers, onReset }) {
               >
                 <X className="w-4 h-4" />
                 New Upload
+              </button>
+              <button
+                onClick={onLogout}
+                className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors flex items-center gap-2"
+              >
+                <LogOut className="w-4 h-4" />
+                Logout
               </button>
             </div>
           </div>
